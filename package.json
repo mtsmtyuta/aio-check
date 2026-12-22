@@ -1,0 +1,57 @@
+{
+  "name": "aio-check",
+  "version": "0.1.0",
+  "description": "Check whether AI search (ChatGPT, Claude, Perplexity) and search engines can read your site: robots.txt, noindex, JSON-LD, llms.txt and more. Rule-based, no AI, no API key, no dependencies.",
+  "keywords": [
+    "aio",
+    "ai-search",
+    "geo",
+    "llmo",
+    "seo",
+    "robots.txt",
+    "llms.txt",
+    "json-ld",
+    "structured-data",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "gKnowsis LLC (https://gknowsis.co)",
+  "homepage": "https://github.com/mtsmtyuta/aio-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mtsmtyuta/aio-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mtsmtyuta/aio-check/issues"
+  },
+  "type": "module",
+  "bin": {
+    "aio-check": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test test/*.test.mjs",
+    "prepare": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
