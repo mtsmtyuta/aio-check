@@ -146,6 +146,27 @@ npm install
 npm test
 ```
 
+## GitHub Action
+
+ワークフローの中で同じチェックを実行できます。デプロイのあとに入れる使い方を想定しています。
+
+```yaml
+- uses: mtsmtyuta/aio-check@main
+  with:
+    url: example.com
+    lang: ja
+```
+
+| 入力 | 初期値 | 意味 |
+| --- | --- | --- |
+| `url` | （必須） | ドメインかURL。複数のときは空白で区切る |
+| `lang` | `en` | `ja` か `en` |
+| `fail` | `true` | `false` にすると、要対応があってもステップを通す |
+| `allow-private` | `false` | `true` にすると localhost や独自ポートを許可する（同じジョブで立てたプレビュー用） |
+| `version` | `0.1.0` | 実行する npm パッケージのバージョン |
+
+結果はログに出て、ジョブのサマリーにも追加されます。
+
 ## ライセンス
 
 MIT

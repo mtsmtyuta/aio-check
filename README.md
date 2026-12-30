@@ -144,6 +144,26 @@ npm install
 npm test
 ```
 
+## GitHub Action
+
+Run the same check in a workflow, for example after each deploy:
+
+```yaml
+- uses: mtsmtyuta/aio-check@main
+  with:
+    url: example.com
+```
+
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `url` | (required) | Domain or URL. Separate several with spaces |
+| `lang` | `en` | `ja` or `en` |
+| `fail` | `true` | `false` passes the step even when something needs attention |
+| `allow-private` | `false` | `true` allows localhost and custom ports, for a preview server in the same job |
+| `version` | `0.1.0` | Version of the npm package to run |
+
+The report is printed in the log and added to the job summary.
+
 ## License
 
 MIT
