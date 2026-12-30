@@ -45,5 +45,7 @@ runs:
         case "$AIO_VERSION" in
           *[!0-9A-Za-z.-]*|"") echo "version must be an npm version such as 0.1.0" >&2; exit 2 ;;
         esac
+        # Run outside the checkout, so a package.json there cannot change what npx resolves.
+        cd "${RUNNER_TEMP:-/tmp}"
         npx --yes "aio-check@$AIO_VERSION" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
         exit "${PIPESTATUS[0]}"
