@@ -22,3 +22,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          url: example.com
+          fail: "false"

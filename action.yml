@@ -1,0 +1,51 @@
+name: AIO Check
+description: Check whether AI search (ChatGPT, Claude, Perplexity) and search engines can read your site. Rule-based, no AI, no API key.
+author: gKnowsis LLC
+branding:
+  icon: search
+  color: gray-dark
+inputs:
+  url:
+    description: Domain or URL to check. Separate several with spaces.
+    required: true
+  lang:
+    description: Language of the report, ja or en.
+    required: false
+    default: en
+  fail:
+    description: Set to "false" to pass the step even when something needs attention.
+    required: false
+    default: "true"
+  allow-private:
+    description: Set to "true" to allow localhost, private addresses and custom ports (for a preview server started in the same job).
+    required: false
+    default: "false"
+  version:
+    description: Version of the aio-check npm package to run.
+    required: false
+    default: "0.1.0"
+runs:
+  using: composite
+  steps:
+    - name: Run aio-check
+      shell: bash
+      env:
+        AIO_URLS: ${{ inputs.url }}
+        AIO_LANG: ${{ inputs.lang }}
+        AIO_FAIL: ${{ inputs.fail }}
+        AIO_PRIVATE: ${{ inputs.allow-private }}
+        AIO_VERSION: ${{ inputs.version }}
+      run: |
+        set -f
+        args=()
+        for u in $AIO_URLS; do args+=("$u"); done
+        args+=(--lang "$AIO_LANG")
+        if [ "$AIO_FAIL" = "false" ]; then args+=(--no-fail); fi
+        if [ "$AIO_PRIVATE" = "true" ]; then args+=(--allow-private); fi
+        case "$AIO_VERSION" in
+          *[!0-9A-Za-z.-]*|"") echo "version must be an npm version such as 0.1.0" >&2; exit 2 ;;
+        esac
+        # Run outside the checkout, so a package.json there cannot change what npx resolves.
+        cd "${RUNNER_TEMP:-/tmp}"
+        npx --yes "aio-check@$AIO_VERSION" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+        exit "${PIPESTATUS[0]}"
